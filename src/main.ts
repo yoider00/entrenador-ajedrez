@@ -1,5 +1,6 @@
 // Primero: decide el perfil y aísla sus datos antes de que ningún otro módulo los lea.
 import './profiles';
+import './theme';
 import '@fontsource/literata/400.css';
 import '@fontsource/literata/400-italic.css';
 import '@fontsource/literata/600.css';
@@ -18,6 +19,7 @@ import { mountBackup, backupOverdue } from './views/backup';
 import { mountEndgames } from './views/endgames';
 import { mountGuided } from './views/guided';
 import { mountAbout } from './views/about';
+import { mountLook } from './views/look';
 import { mountProfiles, showChooser, updateRail } from './views/profiles';
 import { needsChoice, current } from './profiles';
 import { autoBackupIfDue } from './backup';
@@ -34,7 +36,7 @@ import { mountVisual } from './views/visual';
 import { mountPlay } from './views/play';
 import { mountDiagnosis } from './views/diagnosis';
 
-export type ViewName = 'home' | 'library' | 'practice' | 'openings' | 'review' | 'tactics' | 'analysis' | 'progress' | 'repertoire' | 'rivals' | 'visual' | 'play' | 'diagnosis' | 'backup' | 'endgames' | 'guided' | 'profiles' | 'about';
+export type ViewName = 'home' | 'library' | 'practice' | 'openings' | 'review' | 'tactics' | 'analysis' | 'progress' | 'repertoire' | 'rivals' | 'visual' | 'play' | 'diagnosis' | 'backup' | 'endgames' | 'guided' | 'profiles' | 'look' | 'about';
 export interface Nav {
   go(view: ViewName, params?: Record<string, any>): void;
   refreshBadge(): void;
@@ -59,6 +61,7 @@ const views: Record<ViewName, Mount> = {
   endgames: mountEndgames,
   guided: mountGuided,
   profiles: mountProfiles,
+  look: mountLook,
   about: mountAbout,
 };
 
@@ -111,7 +114,7 @@ const nav: Nav = {
     const tab = groupOfView(v) ? v : params.rail ?? '';
     if (groupOfView(v)) { lastTab[group!.id] = v; localStorage.setItem(LAST_TAB, JSON.stringify(lastTab)); }
     document.querySelectorAll<HTMLButtonElement>('.rail-btn[data-group]').forEach((b) => b.setAttribute('aria-current', b.dataset.group === group?.id ? 'page' : 'false'));
-    document.getElementById('rail-profile')!.setAttribute('aria-current', !group && (v === 'profiles' || v === 'backup' || v === 'about') ? 'page' : 'false');
+    document.getElementById('rail-profile')!.setAttribute('aria-current', !group && (v === 'profiles' || v === 'look' || v === 'backup' || v === 'about') ? 'page' : 'false');
     drawTabs(group, tab);
     cleanup = views[v](root, nav, params);
     // Cada pantalla entra con un leve fundido hacia arriba.
@@ -158,7 +161,7 @@ function openProfileMenu() {
   const head = document.createElement('div'); head.className = 'pm-head';
   head.innerHTML = '<span class="small muted">Entrenando como</span><strong></strong>';
   head.querySelector('strong')!.textContent = p.name;
-  menu.append(head, item('Perfiles', 'i-profile', 'profiles'), item('Copia de seguridad', 'i-backup', 'backup', true), item('Acerca de', 'i-info', 'about'));
+  menu.append(head, item('Perfiles', 'i-profile', 'profiles'), item('Colores', 'i-look', 'look'), item('Copia de seguridad', 'i-backup', 'backup', true), item('Acerca de', 'i-info', 'about'));
   const r = profileBtn.getBoundingClientRect();
   menu.style.left = `${r.right + 8}px`;
   menu.style.bottom = `${window.innerHeight - r.bottom}px`;

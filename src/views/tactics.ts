@@ -1,3 +1,4 @@
+import { netGet } from '../net';
 import { Chess } from 'chess.js';
 import type { Mount, Nav } from '../main';
 import { db, type Puzzle, type PuzzleState } from '../db';
@@ -160,9 +161,9 @@ function renderSetup(el: HTMLElement, nav: Nav, done: () => void, setSolver: (s:
 
 async function dailyPuzzle(el: HTMLElement, nav: Nav, setSolver: (s: Disposable) => void) {
   try {
-    const res = await fetch('https://lichess.org/api/puzzle/daily');
-    if (!res.ok) throw new Error(`Lichess respondió ${res.status}`);
-    const j = await res.json();
+    const res = await netGet('https://lichess.org/api/puzzle/daily');
+    if (!res.ok) throw new Error(res.status === 429 ? 'Lichess pide esperar un minuto' : res.status ? `Lichess respondió ${res.status}` : 'no hay conexión');
+    const j = JSON.parse(res.text);
     let fen: string = j.puzzle.fen;
     if (!fen) { const c = new Chess(); for (const san of j.game.pgn.split(' ')) c.move(san); fen = c.fen(); }
     // El problema del día empieza con la jugada del usuario; se antepone la última del rival para mostrarla.

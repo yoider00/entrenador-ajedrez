@@ -96,12 +96,12 @@ button, .rail, .tabs-bar, .board, .pv, summary { -webkit-user-select: none; user
   .page-canvas-wrap canvas { margin: 0; }
   .page-canvas-wrap.by-hand { touch-action: none; cursor: crosshair; }
   .page-canvas-wrap.by-hand .board-spot { pointer-events: none; }
-  .board-spot, .board-spot:active { position: absolute; min-height: 0; padding: 0; border-radius: 2px; background: none; box-shadow: 0 0 0 2px #7fb24a99; transform: none; }
-  .board-spot[aria-pressed='true'] { background: #7fb24a33; box-shadow: 0 0 0 4px var(--green); }
+  .board-spot, .board-spot:active { position: absolute; min-height: 0; padding: 0; border-radius: 2px; background: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 60%, transparent); transform: none; }
+  .board-spot[aria-pressed='true'] { background: color-mix(in srgb, var(--accent) 20%, transparent); box-shadow: 0 0 0 4px var(--accent); }
   .viewer-pager { flex-wrap: nowrap; }
   .viewer-pager button { flex: 1; }
   .viewer-tools button { flex: 1; }
-  .viewer-tools button[aria-pressed='true'] { background: var(--green); color: #fff; }
+  .viewer-tools button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
   .imp-fields, .rv-fields { grid-template-columns: minmax(0, 1fr); }
   .rp-row, .rv-table .rp-row { grid-template-columns: auto auto minmax(0, 1fr); gap: 4px 14px; padding: 10px 4px; font-size: 14px; }
   .rp-row .rp-bar { display: none; }

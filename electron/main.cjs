@@ -45,7 +45,7 @@ function createWindow() {
   const win = new BrowserWindow({
     width: 1440, height: 920, minWidth: 1100, minHeight: 720,
     title: 'Entrenador de Ajedrez',
-    backgroundColor: '#2c2a26',
+    backgroundColor: '#1f2732',
     autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, backgroundThrottling: false },
   });
@@ -172,11 +172,11 @@ function setupIpc() {
   // Descarga de partidas (Lichess y Chess.com) y consultas a las tablas de finales de Lichess.
   ipcMain.handle('net:get', async (_e, url, accept, token) => {
     const u = new URL(url);
-    if (u.protocol !== 'https:' || !['lichess.org', 'api.chess.com', 'tablebase.lichess.ovh', 'explorer.lichess.ovh'].includes(u.hostname)) return { ok: false, status: 403, text: '' };
+    if (u.protocol !== 'https:' || !['lichess.org', 'api.chess.com', 'tablebase.lichess.org', 'explorer.lichess.org'].includes(u.hostname)) return { ok: false, status: 403, text: '' };
     try {
-      const headers = { Accept: accept || '*/*', 'User-Agent': 'EntrenadorAjedrez/1.1' };
+      const headers = { Accept: accept || '*/*', 'User-Agent': `EntrenadorAjedrez/${app.getVersion()} (+https://github.com/yoider00/entrenador-ajedrez)` };
       // La clave personal de Lichess solo se envía al explorador de aperturas.
-      if (token && u.hostname === 'explorer.lichess.ovh') headers.Authorization = `Bearer ${token}`;
+      if (token && u.hostname === 'explorer.lichess.org') headers.Authorization = `Bearer ${token}`;
       const res = await net.fetch(u.toString(), { headers });
       return { ok: res.ok, status: res.status, text: res.ok ? await res.text() : '' };
     } catch {

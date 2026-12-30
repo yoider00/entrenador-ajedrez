@@ -7,7 +7,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $alias = 'entrenador'
-$version = '1.1.1'
+$version = '1.1.2'
 $entrada = Join-Path $PSScriptRoot 'android-sin-firmar'
 $apkIn = Join-Path $entrada 'entrenador.apk'
 $aabIn = Join-Path $entrada 'entrenador.aab'

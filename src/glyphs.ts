@@ -8,23 +8,23 @@ export type MoveKind =
 
 export interface KindInfo {
   symbol: string;
-  /** Nombre corto: «Brillante», «Error grave»… */
+  /** Nombre corto: «Golpe maestro», «Fallo grave»… */
   label: string;
   /** Frase para el comentario de la jugada. */
   says: string;
 }
 
 export const KINDS: Record<MoveKind, KindInfo> = {
-  brilliant: { symbol: '!!', label: 'Brillante', says: 'Una jugada brillante: entrega material y es lo mejor de la posición.' },
-  great: { symbol: '!', label: 'Gran jugada', says: 'Una gran jugada: la única que mantiene la ventaja o salva la posición.' },
-  best: { symbol: '★', label: 'La mejor', says: 'Es la jugada que elige el motor.' },
-  excellent: { symbol: '✦', label: 'Excelente', says: 'Casi tan buena como la mejor.' },
-  good: { symbol: '✓', label: 'Buena', says: 'Una jugada aceptable: pierde muy poco.' },
+  brilliant: { symbol: '!!', label: 'Golpe maestro', says: 'Un golpe maestro: entrega material y es lo mejor de la posición.' },
+  great: { symbol: '!', label: 'Jugada clave', says: 'Una jugada clave: la única que mantiene la ventaja o salva la posición.' },
+  best: { symbol: '1', label: 'Primera opción', says: 'Es la jugada que elige el motor.' },
+  excellent: { symbol: '≈', label: 'Casi igual', says: 'Casi tan buena como la mejor.' },
+  good: { symbol: '·', label: 'Correcta', says: 'Una jugada aceptable: pierde muy poco.' },
   interesting: { symbol: '!?', label: 'Interesante', says: 'Una jugada interesante: arriesgada, con ideas, aunque quizá no sea la más precisa.' },
-  inaccuracy: { symbol: '?!', label: 'Imprecisión', says: 'Una imprecisión: había algo mejor.' },
-  mistake: { symbol: '?', label: 'Error', says: 'Un error: empeora claramente la posición.' },
-  blunder: { symbol: '??', label: 'Error grave', says: 'Un error grave: puede perder la partida.' },
-  forced: { symbol: '□', label: 'Forzada', says: 'Era la única jugada legal (o la única que no pierde).' },
+  inaccuracy: { symbol: '?!', label: 'Dudosa', says: 'Una jugada dudosa: había algo mejor.' },
+  mistake: { symbol: '?', label: 'Fallo', says: 'Un fallo: empeora claramente la posición.' },
+  blunder: { symbol: '??', label: 'Fallo grave', says: 'Un fallo grave: puede perder la partida.' },
+  forced: { symbol: '□', label: 'Obligada', says: 'Era la única jugada legal (o la única que no pierde).' },
 };
 
 /** Orden para los resúmenes, de mejor a peor. */

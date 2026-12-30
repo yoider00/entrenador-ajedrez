@@ -10,6 +10,7 @@ import { activity, levelTests, dayStart } from '../history';
 import { buildPlan, type PlanItem } from './progress';
 import { current } from '../profiles';
 import { endgameProgress } from './endgames';
+import { themeChosen, setTheme, theme } from '../theme';
 import { LESSONS } from '../endgames/lessons';
 
 const DAY = 86_400_000;
@@ -44,6 +45,14 @@ export const mountHome: Mount = (el, nav) => {
   })();
   return () => { alive = false; stopBoard(); };
 };
+
+/** La primera vez: la app se puede poner con otros colores. */
+function lookHint(nav: Nav) {
+  const box = h('div.look-hint', {}, h('p', {}, 'Puedes elegir los colores de la app y del tablero.'),
+    h('button', { onclick: () => nav.go('look') }, 'Elegir colores'),
+    h('button.ghost', { onclick: () => { setTheme(theme()); box.remove(); } }, 'Dejar estos'));
+  return box;
+}
 
 interface HomeData {
   books: Book[]; cards: Awaited<ReturnType<typeof db.cards>>; rating: number; plan: PlanItem[];
@@ -116,6 +125,7 @@ function render(el: HTMLElement, nav: Nav, d: HomeData): () => void {
     h('header.home-head', {},
       h('div', {}, h('h1', {}, `${greeting()}${firstName}`), h('p.muted', {}, summary)),
       due.length ? h('button.primary.big', { onclick: () => nav.go('review') }, `Repasar ${due.length}`) : ''),
+    themeChosen() ? '' : lookHint(nav),
     h('section.home-block', {}, h('h2', {}, 'Tu entrenamiento de hoy'),
       h('div.today-wrap', {}, today, due.length ? h('button.today-board-btn', { onclick: () => nav.go('review'), title: 'Próxima posición del repaso' }, mini, h('span.small.muted', {}, 'Próxima del repaso')) : ''),
       d.plan.length > 3 ? h('button.link.today-more', { onclick: () => nav.go('progress') }, `Ver el plan completo (${d.plan.length} tareas)`) : ''),

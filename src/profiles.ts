@@ -10,7 +10,7 @@ const LIST = 'profiles.list';
 const LAST = 'profiles.last';
 const CHOSEN = 'profiles.chosen'; // en sessionStorage: ya se eligió en esta apertura
 export const MAIN = 'main';
-export const COLORS = ['#7fa650', '#d9a441', '#5b9bd5', '#c8677a', '#8c7bd1', '#4fb3a5'];
+export const COLORS = ['#b9c4cf', '#d9a441', '#5b9bd5', '#c8677a', '#8c7bd1', '#4fb3a5'];
 
 const isGlobal = (k: string) => k.startsWith('profiles.') || k.startsWith('p:');
 

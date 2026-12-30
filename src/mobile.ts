@@ -7,15 +7,15 @@ import { Share } from '@capacitor/share';
 import type { Puzzle } from './db';
 import './mobile.css';
 
-const HOSTS = ['lichess.org', 'api.chess.com', 'tablebase.lichess.ovh', 'explorer.lichess.ovh'];
+const HOSTS = ['lichess.org', 'api.chess.com', 'tablebase.lichess.org', 'explorer.lichess.org'];
 
 /** Consulta sin límites de CORS, solo a los mismos servidores que permite la app de Windows. */
 async function netGet(url: string, accept?: string, token?: string) {
   const u = new URL(url);
   if (u.protocol !== 'https:' || !HOSTS.includes(u.hostname)) return { ok: false, status: 403, text: '' };
   try {
-    const headers: Record<string, string> = { Accept: accept || '*/*', 'User-Agent': 'EntrenadorAjedrez/1.1' };
-    if (token && u.hostname === 'explorer.lichess.ovh') headers.Authorization = `Bearer ${token}`;
+    const headers: Record<string, string> = { Accept: accept || '*/*', 'User-Agent': `EntrenadorAjedrez/${__APP_VERSION__} (+https://github.com/yoider00/entrenador-ajedrez)` };
+    if (token && u.hostname === 'explorer.lichess.org') headers.Authorization = `Bearer ${token}`;
     const r = await CapacitorHttp.get({ url: u.toString(), headers, responseType: 'text', connectTimeout: 15000, readTimeout: 60000 });
     const ok = r.status >= 200 && r.status < 300;
     // Capacitor convierte por su cuenta las respuestas JSON en objetos.

@@ -160,7 +160,7 @@ export async function restoreBackup(src: Source, onStep?: (msg: string) => void)
       await set(k, [...(v as unknown[]), ...now.filter((b) => !ids.has(b.id))]);
     } else await set(k, v);
   }
-  const keep = ['rail:compact', 'lichess.token'].map((k) => [k, localStorage.getItem(k)] as const);
+  const keep = ['rail:compact', 'lichess.token', ...(header.local.theme ? [] : ['theme'])].map((k) => [k, localStorage.getItem(k)] as const);
   localStorage.clear();
   for (const [k, v] of Object.entries(header.local)) localStorage.setItem(k, v);
   for (const [k, v] of keep) if (v !== null) localStorage.setItem(k, v);

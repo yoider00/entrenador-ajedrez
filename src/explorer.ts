@@ -2,6 +2,7 @@
 // «Maestros» es abierto; «Tu nivel» (base de Lichess por Elo) pide una clave personal de Lichess.
 import { Chess } from 'chess.js';
 import { h } from './ui';
+import { netGet } from './net';
 import { figurine, escapeHtml } from './notation';
 import { db as store } from './db';
 
@@ -34,15 +35,11 @@ export async function explore(fen: string, db: ExplorerDb, elo = 1500): Promise<
     : `lichess?fen=${encodeURIComponent(fen)}&ratings=${bandsFor(elo).join(',')}&speeds=blitz,rapid,classical&moves=12&topGames=0&recentGames=0`;
   const hit = cache.get(q);
   if (hit) return hit;
-  const url = `https://explorer.lichess.ovh/${q}`;
+  const url = `https://explorer.lichess.org/${q}`;
   const token = db === 'lichess' ? lichessToken() : '';
   if (db === 'lichess' && !token) throw new Error('needs-token');
-  const desk = (window as any).desktop;
-  let status = 0, text = '';
-  if (desk?.netGet) { const r = await desk.netGet(url, 'application/json', token || undefined); status = r.ok ? 200 : r.status; text = r.text; }
-  else {
-    try { const r = await fetch(url, { headers: token ? { Authorization: `Bearer ${token}` } : {} }); status = r.status; text = r.ok ? await r.text() : ''; } catch { status = 0; }
-  }
+  const { ok, status: code, text } = await netGet(url, 'application/json', token || undefined);
+  const status = ok ? 200 : code;
   if (status !== 200) throw new Error(
     status === 401 ? 'Lichess no acepta la clave guardada. Crea una nueva y pégala otra vez.' :
     status === 429 ? 'Lichess pide esperar un minuto antes de seguir consultando.' :

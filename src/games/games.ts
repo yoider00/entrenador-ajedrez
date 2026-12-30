@@ -1,4 +1,5 @@
 // Tus partidas: se traen de Lichess, de Chess.com o de un archivo PGN y se guardan en el equipo.
+import { netGet } from '../net';
 import { get, set } from '../store';
 import { Chess } from 'chess.js';
 import { splitPgn, parsePgnGame } from '../importers/pgn';
@@ -28,17 +29,10 @@ export async function saveMyGames(g: MyGame[]) { await set('my-games', g); }
 export async function accounts(): Promise<Accounts> { return (await get('my-accounts')) ?? {}; }
 export async function saveAccounts(a: Accounts) { await set('my-accounts', a); }
 
-/** Descarga texto: en la app de escritorio lo hace el proceso principal (sin límites de CORS). */
 async function getText(url: string, accept: string): Promise<string> {
-  const desk = (window as any).desktop;
-  if (desk?.netGet) {
-    const r = await desk.netGet(url, accept);
-    if (!r.ok) throw httpError(r.status);
-    return r.text;
-  }
-  const r = await fetch(url, { headers: { Accept: accept } });
+  const r = await netGet(url, accept);
   if (!r.ok) throw httpError(r.status);
-  return r.text();
+  return r.text;
 }
 
 const httpError = (status: number) => new Error(

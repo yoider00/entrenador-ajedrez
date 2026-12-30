@@ -2,8 +2,8 @@
   "appId": "com.yoider00.entrenador",
   "appName": "Entrenador de Ajedrez",
   "webDir": "dist-mobile",
-  "backgroundColor": "#2c2a26",
-  "android": { "backgroundColor": "#2c2a26" },
+  "backgroundColor": "#1f2732",
+  "android": { "backgroundColor": "#1f2732" },
   "plugins": {
     "SystemBars": { "insetsHandling": "css", "initialViewportFitValueHint": "cover", "style": "DARK" }
   }

@@ -69,7 +69,7 @@ export const mountAnalysis: Mount = (el, nav, params) => {
   const movesPanel = createMovesPanel({ mode: 'browse', onView: (p) => jump(p), onLive: () => jump(moves.length) });
   const movesHint = h('p.small.muted.moves-hint', {}, 'Mueve las piezas para analizar. Cada jugada se valora comparándola con la mejor del motor.');
   movesPanel.el.insertBefore(movesHint, movesPanel.el.querySelector('.moves-nav'));
-  const reviewBtn = h('button.primary', { onclick: () => reviewGame() }, 'Revisar la partida') as HTMLButtonElement;
+  const reviewBtn = h('button.primary', { onclick: () => reviewGame() }, 'Valorar la partida') as HTMLButtonElement;
   const replyToggle = h('input', { type: 'checkbox', onchange: (e: Event) => { engineReplies = (e.target as HTMLInputElement).checked; maybeReply(); } }) as HTMLInputElement;
   const skillSel = h('select', { 'aria-label': 'Nivel del motor', onchange: (e: Event) => (skill = Number((e.target as HTMLSelectElement).value)) },
     ...[[0, 'Principiante'], [5, 'Club'], [10, 'Fuerte'], [15, 'Experto'], [20, 'Máximo']].map(([v, t]) => h('option', { value: v, selected: v === skill }, String(t))));
@@ -267,7 +267,7 @@ export const mountAnalysis: Mount = (el, nav, params) => {
       keyMoments(),
       reviewing ? '' : sendButtons(),
       reviewing ? h('p.small.muted.rs-progress', {}, `Revisando… ${done} de ${moves.length} jugadas`)
-        : done < moves.length ? h('p.small.muted.rs-progress', {}, `Valoradas ${done} de ${moves.length} jugadas. «Revisar la partida» las valora todas.`) : '');
+        : done < moves.length ? h('p.small.muted.rs-progress', {}, `Valoradas ${done} de ${moves.length} jugadas. «Valorar la partida» las valora todas.`) : '');
   }
 
   /** Lista de las jugadas que decidieron la partida; cada una lleva a su posición. */
@@ -380,7 +380,7 @@ export const mountAnalysis: Mount = (el, nav, params) => {
     reviewRun++;
     reviewing = false;
     reviewBtn.disabled = false;
-    reviewBtn.textContent = 'Revisar la partida';
+    reviewBtn.textContent = 'Valorar la partida';
   }
 
   function jump(n: number) {
