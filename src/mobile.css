@@ -1,0 +1,207 @@
+/* Versión para móvil. Solo se incluye en `vite build --mode mobile`: la app de Windows no la carga. */
+:root {
+  --safe-t: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-b: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --bar-h: 62px;
+}
+/* Lo oculto no deja hueco aunque su clase defina otro display */
+[hidden] { display: none !important; }
+html, body { overscroll-behavior: none; }
+body { -webkit-tap-highlight-color: transparent; }
+button, .rail, .tabs-bar, .board, .pv, summary { -webkit-user-select: none; user-select: none; }
+
+@media (max-width: 1099px) {
+  /* ---------- Marco: contenido arriba, menú abajo ---------- */
+  #app, #app.compact { display: flex; flex-direction: column-reverse; height: 100dvh; padding-top: var(--safe-t); transition: none; }
+  #view { flex: 1; min-height: 0; }
+  .rail { flex: none; flex-direction: row; justify-content: space-around; gap: 0; padding: 0 2px var(--safe-b); border-top: 1px solid var(--line); overflow: visible; }
+  .brand, .rail-toggle { display: none; }
+  .rail-btn[data-group] { flex: 1 1 0; min-width: 0; height: var(--bar-h); flex-direction: column; justify-content: center; gap: 5px; padding: 0; border-radius: 0; }
+  .rail-btn[data-group][aria-current='page'] { background: none; }
+  .rail-btn[data-group]::before { left: 26%; right: 26%; top: -1px; bottom: auto; width: auto; height: 3px; border-radius: 0 0 3px 3px; transform: scaleX(0); }
+  .rail-btn[data-group][aria-current='page']::before { transform: scaleX(1); }
+  #app .rail-label, #app.compact .rail-label { opacity: 1; }
+  .rail-btn[data-group] .rail-label { font-size: 11px; }
+  .rail .badge, #app.compact .badge { position: absolute; top: 6px; left: calc(50% + 4px); right: auto; margin: 0; min-width: 18px; padding: 3px 4px; font-size: 10px; }
+
+  /* El perfil va arriba a la derecha, en Inicio */
+  .rail-profile { display: none; }
+  #app:has(#page[data-view='home']) .rail-profile { display: flex; position: fixed; z-index: 5; top: calc(var(--safe-t) + 12px); right: 12px; width: 44px; height: 44px; margin: 0; padding: 0; justify-content: center; border-radius: 50%; }
+  .rail-profile::before, .rail-profile .rail-label { display: none; }
+  .rail-profile .pf-avatar { width: 34px; height: 34px; font-size: 15px; }
+  .rail-profile .badge.dot { top: 0; left: auto; right: 0; }
+  .pm { left: auto !important; right: 12px; bottom: auto !important; top: calc(var(--safe-t) + 60px); }
+  .pm-item { min-height: 46px; }
+
+  .tabs-bar { height: 48px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
+  .tab-btn { flex: none; padding: 12px 12px 14px; }
+  .tabs { overflow-x: auto; scrollbar-width: none; }
+  .tab { flex: none; }
+
+  /* ---------- Dedos en vez de ratón ---------- */
+  button { min-height: 42px; }
+  .chip, .phase-chips .chip { min-height: 38px; }
+  .mv, .mcell, .rv-step, button.link, .strip-book, .promo-opt, .piece-pick, .bi-go { min-height: 0; }
+  .mcell { padding: 7px 8px; }
+  .nav-btn { min-height: 46px; font-size: 24px; }
+  .pv { padding: 9px 6px; }
+  /* Con 16 px el teclado no amplía la pantalla */
+  input[type='text'], input[type='number'], input[type='search'], select, textarea, .pf-input { font-size: 16px; }
+  select { max-width: 100%; }
+
+  /* ---------- Páginas ---------- */
+  h1, .home-head h1 { font-size: 26px; }
+  .home2, .shelf, .book-page, .bk { padding: 18px 14px 28px; }
+  .home2 { gap: 22px; }
+  .home-head > div { padding-right: 52px; }
+  .home-head .primary.big { width: 100%; }
+  .today-wrap { grid-template-columns: minmax(0, 1fr); }
+  .today-board { display: none; }
+  .today-board-btn { display: none; }
+  .today-grid, .cont-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .today-card > button { align-self: stretch; }
+  .today-card > button:not(.primary) { background: var(--raised-hi); }
+  .pg-head-actions > button { flex: 1 1 100%; }
+  .pg-stats { display: grid; grid-template-columns: 1fr 1fr; }
+  .lvl-stat { flex-basis: 45%; border-left: 0; padding: 12px 14px; }
+  .shelf-head { flex-direction: column; align-items: stretch; margin-bottom: 18px; }
+  .empty { padding: 24px 16px; }
+  .books { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; }
+  .op-cards, .op-rows, .pg-grid, .st-plans, .vz-cards, .eg-cards { grid-template-columns: minmax(0, 1fr); }
+  /* Un libro: portada y título arriba, acciones a todo el ancho */
+  .book-head { display: block; }
+  .book-head::after { content: ''; display: block; clear: both; }
+  .book-head > .small-cover { float: left; width: 84px; margin: 0 14px 12px 0; }
+  .book-head .row { clear: both; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .chapter-head { flex-direction: column; align-items: stretch; }
+  .chapter-head .row > span { width: 100%; }
+  .chapter-head .row > button { flex: 1; }
+  .study { grid-template-columns: minmax(0, 1fr); }
+  .study .row { gap: 4px; }
+  .study .row > button { flex: 1 1 auto; padding: 8px 10px; }
+  .chapter-pager > button { flex: 1; min-width: 0; }
+  .chapter-pager > span:empty { display: none; }
+  /* Nombrar las piezas de un libro escaneado: blancas arriba, negras abajo y «no es pieza» al lado */
+  .piece-groups { grid-template-columns: minmax(0, 1fr); }
+  .piece-picks { gap: 4px; }
+  .piece-pick { height: 40px; font-size: 25px; }
+  .piece-pick:last-child { grid-column: 7; grid-row: 1 / 3; height: auto; }
+  .book-body, .viewer, .editor { grid-template-columns: minmax(0, 1fr); }
+  .toc-wrap { position: static; max-height: 40vh; }
+  .editor .board { --bsize: min(calc(100vw - 48px), 420px); }
+  .palette { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .palette button { width: 100%; }
+  .viewer { gap: 10px; }
+  .page-canvas-wrap { max-height: 58vh; cursor: auto; }
+  .page-canvas-wrap canvas { margin: 0; }
+  .page-canvas-wrap.by-hand { touch-action: none; cursor: crosshair; }
+  .page-canvas-wrap.by-hand .board-spot { pointer-events: none; }
+  .board-spot, .board-spot:active { position: absolute; min-height: 0; padding: 0; border-radius: 2px; background: none; box-shadow: 0 0 0 2px #7fb24a99; transform: none; }
+  .board-spot[aria-pressed='true'] { background: #7fb24a33; box-shadow: 0 0 0 4px var(--green); }
+  .viewer-pager { flex-wrap: nowrap; }
+  .viewer-pager button { flex: 1; }
+  .viewer-tools button { flex: 1; }
+  .viewer-tools button[aria-pressed='true'] { background: var(--green); color: #fff; }
+  .imp-fields, .rv-fields { grid-template-columns: minmax(0, 1fr); }
+  .rp-row, .rv-table .rp-row { grid-template-columns: auto auto minmax(0, 1fr); gap: 4px 14px; padding: 10px 4px; font-size: 14px; }
+  .rp-row .rp-bar { display: none; }
+  .rp-row.head { display: none; }
+  .rp-row > .rp-name { grid-column: 1 / 4; grid-row: 1; font-size: 15px; }
+  .rp-row > :last-child { grid-column: 4; grid-row: 1 / 3; }
+  /* Sin la cabecera de la tabla, cada cifra lleva su nombre */
+  .rp-row > :nth-child(2)::after { content: ' part.'; color: var(--muted); }
+  .rp-row > :nth-child(3)::after { content: ' puntos'; color: var(--muted); }
+  .rv-table .rp-row > :nth-child(3)::after { content: ' saca'; }
+  .rp-row > :nth-child(4)::after { content: ' errores/part.'; color: var(--muted); }
+  .rp-stats, .rv-stats { display: grid; grid-template-columns: 1fr 1fr; }
+  .rp-game { grid-template-columns: 70px minmax(0, 1fr); }
+  .rp-node { grid-template-columns: minmax(0, 1fr) auto; }
+  .rp-mistake { grid-template-columns: 90px minmax(0, 1fr); }
+  .rv-branch { grid-template-columns: 60px 1fr 60px; }
+  .pg-item { grid-template-columns: 28px minmax(0, 1fr); }
+  .pg-item > button { grid-column: 2; }
+  .dg-prio { grid-template-columns: 28px minmax(0, 1fr); padding: 12px; gap: 10px; }
+  .dg-prio > button { grid-column: 2; }
+  .dg-card, .pl-card { padding: 16px 14px; }
+  .about-credits { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .about-credits dd { margin-bottom: 10px; }
+  .about-privacy { max-height: none; font: 15px/1.55 var(--sans); overflow-wrap: anywhere; }
+  .pf-now { flex-wrap: wrap; }
+  .pf-row { flex-wrap: wrap; }
+  .pf-overlay { padding: calc(var(--safe-t) + 12px) 12px calc(var(--safe-b) + 12px); overflow: auto; }
+
+  /* ---------- Tablero a todo el ancho y panel debajo ---------- */
+  .trainer, .trainer.has-nav { --bsize: min(calc(100vw - 16px), 620px); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 8px 24px; }
+  .trainer:has(.evalbar) { --bsize: min(calc(100vw - 32px), 620px); }
+  .board-col { gap: 6px; }
+  .evalbar { width: 10px; }
+  .board .cg-wrap { box-shadow: none; }
+  /* Letras dentro de su casilla, sin salirse por la derecha */
+  .cg-wrap coords.files { left: 0; bottom: 1px; text-align: left; padding: 0; }
+  .cg-wrap coords.files coord { padding-left: 3px; }
+  .cg-wrap coords.files coord:nth-child(odd) { color: var(--sq-light); }
+  .cg-wrap coords.files coord:nth-child(even) { color: var(--sq-dark); }
+  /* Con las negras abajo, el borde del tablero cambia de color */
+  .cg-wrap coords.black coord:nth-child(odd) { color: var(--sq-dark) !important; }
+  .cg-wrap coords.black coord:nth-child(even) { color: var(--sq-light) !important; }
+  .board-stack > .moves-nav { padding: 5px; }
+  .side { width: 100%; max-width: 636px; max-height: none; overflow: visible; padding: 10px; gap: 10px; }
+  .page { min-height: 0; padding: 14px; }
+  .stat { padding: 8px 10px; }
+  .stat b { font-size: 20px; }
+  .stat span { font-size: 12px; }
+  .grades { grid-template-columns: repeat(2, 1fr); }
+  .controls > button { flex: 1 1 auto; }
+  .moves-scroll { max-height: 190px; }
+
+  /* Lo primero bajo el tablero es qué hay que hacer; después, los botones y las jugadas */
+  .side > .status { order: -5; }
+  .side > .controls { order: -4; }
+  .side > .coach { order: -3; }
+  .side > .moves-panel { order: -2; }
+  .side > .p-head { order: -3; }
+  .moves-panel { display: flex; flex-direction: column; }
+
+  /* Aperturas: título encima del tablero y los botones de avanzar justo debajo */
+  .trainer.openings .an-side, .trainer.openings .an-main { display: contents; }
+  .trainer.openings .an-main > *, .trainer.openings .an-panel { width: 100%; max-width: 620px; order: 4; }
+  .trainer.openings .an-main > .p-head { order: -1; flex-flow: row nowrap; align-items: center; gap: 4px; margin: 0; padding: 0; border: 0; }
+  .trainer.openings .p-head .p-title h2 { font-size: 17px; line-height: 1.2; }
+  .trainer.openings .board-col { order: 0; }
+  .trainer.openings .moves-panel { display: contents; }
+  .trainer.openings .moves-panel > * { width: 100%; max-width: 620px; order: 3; }
+  .trainer.openings .moves-panel > .moves-nav { order: 1; }
+  .trainer.openings .an-main > .op-comment { order: 2; }
+  .trainer.openings .moves-scroll { max-height: 108px; }
+  .trainer.openings .an-panel { order: 5; background: var(--panel); border-radius: var(--r-m); padding: 10px; }
+
+  /* Visualizar: lo que se pide y los botones, pegados al tablero */
+  .vz-view > .side > .vz-stage { order: -9; }
+  .vz-view > .side > .vz-line, .vz-view > .side > .vz-question { order: -8; }
+  .vz-view > .side > .vz-answers { order: -7; }
+  .vz-view > .side > .vz-info { order: -6; }
+  .vz-view > .side > .c-actions { order: -5; margin: 0; }
+  .vz-view > .side > .c-actions > button { flex: 1 1 auto; }
+
+  /* Jugar: el rival encima del tablero y tú debajo, como en una mesa */
+  .pl-setup { grid-template-columns: minmax(0, 1fr); }
+  .pl-card select { max-width: 100%; width: 100%; }
+  .trainer.pl-view > .side { display: contents; }
+  .trainer.pl-view > .board-col { order: 2; }
+  .trainer.pl-view .op-head { display: flex; align-items: center; gap: 6px; width: 100%; order: 0; }
+  .trainer.pl-view .op-head h2 { font-size: 16px; }
+  .trainer.pl-view .pl-player { width: 100%; max-width: 620px; padding: 6px 12px; order: 3; }
+  .trainer.pl-view .op-head + .pl-player { order: 1; }
+  .trainer.pl-view .status { width: 100%; max-width: 620px; order: 4; }
+  .trainer.pl-view .c-actions { width: 100%; max-width: 620px; margin: 0; order: 5; }
+  .trainer.pl-view .c-actions > button { flex: 1 1 auto; }
+  .trainer.pl-view .moves-panel { width: 100%; max-width: 620px; order: 6; }
+  .pl-game { grid-template-columns: 64px minmax(0, 1fr); }
+  .pl-game > .small { grid-column: 2; }
+
+  /* ---------- Ventanas ---------- */
+  .modal-back { padding: calc(var(--safe-t) + 8px) 8px calc(var(--safe-b) + 8px); }
+  .modal { padding: 0 16px 18px; max-height: 100%; }
+  #toast { bottom: calc(var(--bar-h) + var(--safe-b) + 14px); width: max-content; max-width: calc(100vw - 32px); }
+}
+@media (max-width: 370px) { .rail-btn[data-group] .rail-label { font-size: 10px; } }

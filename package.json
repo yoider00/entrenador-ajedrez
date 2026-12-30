@@ -1,0 +1,88 @@
+{
+  "name": "entrenador-ajedrez",
+  "version": "1.1.1",
+  "description": "Entrenador personal de ajedrez",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "start": "vite build && electron .",
+    "typecheck": "tsc --noEmit",
+    "smoke": "vite build && electron . --smoke-test",
+    "dist": "vite build && electron-builder --win nsis",
+    "mobile": "vite build --mode mobile && cap sync android"
+  },
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "allowScripts": {
+    "electron": true
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/browser": "^9.0.3",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.3",
+    "@fontsource/figtree": "^5.3.1",
+    "@fontsource/literata": "5.3.1",
+    "@fontsource/public-sans": "5.3.1",
+    "chess.js": "1.4.0",
+    "chessground": "9.2.1",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "idb-keyval": "6.3.0",
+    "jszip": "3.10.2",
+    "pdfjs-dist": "6.5.438",
+    "stockfish": "19.0.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.3"
+  },
+  "productName": "Entrenador de Ajedrez",
+  "private": true,
+  "author": "yoider00",
+  "build": {
+    "appId": "local.entrenador.ajedrez",
+    "productName": "Entrenador de Ajedrez",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Entrenador de Ajedrez",
+      "installerLanguages": [
+        "es_ES"
+      ],
+      "language": "3082",
+      "runAfterFinish": true,
+      "artifactName": "Entrenador-de-Ajedrez-Setup-${version}.${ext}"
+    },
+    "copyright": "Copyright © 2026 yoider00",
+    "extraFiles": [
+      {
+        "from": "public/LICENSE.txt",
+        "to": "LICENSE.txt"
+      },
+      {
+        "from": "public/AVISOS-DE-TERCEROS.txt",
+        "to": "AVISOS-DE-TERCEROS.txt"
+      }
+    ]
+  }
+}

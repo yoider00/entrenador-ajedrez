@@ -1,0 +1,60 @@
+POLÍTICA DE PRIVACIDAD DE ENTRENADOR DE AJEDREZ (ANDROID)
+
+Desarrollador: yoider00
+Última actualización: 30 de diciembre de 2026
+
+EN RESUMEN
+
+El desarrollador no recibe ningún dato tuyo. La app no tiene cuentas, anuncios, estadísticas de uso ni compras. Lo que haces se guarda en tu teléfono.
+
+QUÉ SE GUARDA EN TU TELÉFONO
+
+Los libros que importas, tus partidas, tu progreso, tus posiciones de repaso, tus perfiles y tus ajustes se guardan dentro de la app. El desarrollador no puede verlos.
+
+Si guardas una clave personal de Lichess para ver partidas de tu nivel, también queda en tu teléfono. No entra en las copias de seguridad y puedes quitarla desde la propia app.
+
+QUÉ SALE DE TU TELÉFONO
+
+Algunas funciones consultan por internet servicios públicos de ajedrez. Estos servicios no pertenecen al desarrollador:
+
+- Lichess, partidas reales (en aperturas, análisis y al jugar contra el ordenador): recibe la posición del tablero. En la opción «Tu nivel» recibe además el rango de nivel y tu clave personal de Lichess.
+- Lichess, tablas de finales: recibe la posición del tablero.
+- Lichess, problema del día: solo se pide el problema.
+- Lichess o Chess.com, partidas de un jugador: recibe el nombre de usuario que tú escribes, sea el tuyo o el de un rival.
+
+Estas consultas van cifradas (HTTPS). Como en cualquier conexión a internet, el servicio ve también tu dirección IP y datos técnicos básicos, como el nombre de la app o del navegador. Cada uno trata esos datos según su propia política:
+
+- https://lichess.org/privacy
+- https://www.chess.com/legal/privacy
+
+Si abres un enlace, por ejemplo a un problema en Lichess, se abre en el navegador y se aplica la política de esa web.
+
+La app no vende datos ni los envía a nadie más.
+
+ARCHIVOS Y COPIAS DE SEGURIDAD
+
+La app solo abre los archivos que tú eliges. Los libros se leen en el teléfono y no se suben a ningún sitio.
+
+Las copias de seguridad las creas tú. Al compartir una, tú decides dónde se guarda, y se aplica la política del servicio que elijas.
+
+PERMISOS
+
+La app solo usa el permiso de internet, para las consultas descritas arriba.
+
+CUÁNTO TIEMPO SE GUARDAN Y CÓMO BORRARLOS
+
+Tus datos permanecen en el teléfono hasta que los borras. Para eliminarlos todos, desinstala la app o borra sus datos en los ajustes de Android. Las copias que hayas guardado fuera de la app debes borrarlas tú.
+
+El desarrollador no conserva datos tuyos, así que no tiene nada que borrar. Para los datos de Lichess o Chess.com, dirígete a cada servicio.
+
+MENORES
+
+La app no está dirigida a menores de 13 años.
+
+CAMBIOS
+
+Si esta política cambia, se publicará aquí con una fecha nueva.
+
+CONTACTO
+
+Escribe al correo de contacto de la ficha de Entrenador de Ajedrez en Google Play, o abre una consulta en https://github.com/yoider00/entrenador-ajedrez/issues (es una página pública: no pongas ahí datos personales).

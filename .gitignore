@@ -1,0 +1,30 @@
+node_modules/
+dist/
+dist-mobile/
+.vite/
+
+# Instaladores y versiones compiladas
+release/*
+!release/*.ps1
+*.apk
+*.aab
+*.exe
+
+# Claves de firma: nunca se publican
+clave-android/
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pem
+.env*
+
+# Copias de seguridad de usuarios
+*.ajedrez
+
+# Material de la ficha de Google Play
+tienda-google-play/
+
+.claude/
+.DS_Store
+Thumbs.db
